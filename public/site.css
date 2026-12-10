@@ -88,6 +88,16 @@ a:hover { color: var(--accent); text-decoration-color: currentColor; }
   max-width: 560px;
 }
 .page-header .lede { color: var(--fg); margin-top: 16px; }
+.intro { display: flex; align-items: center; gap: 18px; }
+.intro h1 { margin-bottom: 2px; }
+.intro__avatar {
+  width: 72px;
+  height: 72px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px var(--line);
+}
 
 /* Section */
 section + section { margin-top: 56px; }
@@ -309,6 +319,7 @@ footer {
 
 @media (max-width: 560px) {
   .nav__links { gap: 16px; }
+  .intro__avatar { width: 56px; height: 56px; }
   .log li { grid-template-columns: 72px minmax(0, 1fr); gap: 2px 12px; }
   .log__kind { grid-column: 1; grid-row: 2; }
   .log__title { grid-column: 2; grid-row: 1 / span 2; }
