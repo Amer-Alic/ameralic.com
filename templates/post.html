@@ -19,7 +19,7 @@
   <link rel="alternate" type="application/rss+xml" title="Amer Alić" href="https://ameralic.com/feed.xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="public/site.css">
   <script type="application/ld+json">{{jsonld}}</script>
@@ -30,9 +30,9 @@
 
     <article class="post">
       <p class="post-meta">
-        <time datetime="{{date}}">{{dateLong}}</time>
+        <time datetime="{{date}}">{{date}}</time>
+        <span class="{{kindClass}}">{{kind}}</span>
         <span>{{readTime}} min read</span>
-        <span>{{tag}}</span>
       </p>
       <h1 class="post-title">{{title}}</h1>
 

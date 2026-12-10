@@ -7,24 +7,9 @@
   <meta name="description" content="What Amer Alić builds: engineering lead at Parallex, and selected work.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="public/site.css">
-  <style>
-    .fill {
-      border-bottom: 1px dashed var(--muted);
-      color: var(--muted);
-    }
-    .exp li { grid-template-columns: 140px 1fr; }
-    .exp__when { white-space: nowrap; }
-    @media (max-width: 520px) { .exp li { grid-template-columns: 1fr; gap: 4px; } }
-    .teach { border: 1px solid var(--line); padding: 22px 24px; }
-    .teach__when { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
-    .teach__title { margin: 0 0 12px; font-size: 18px; font-weight: 500; }
-    .teach p { margin: 0; font-size: 15px; line-height: 1.6; }
-    .teach__link { margin-top: 14px !important; font-size: 14px !important; }
-    .contact { color: var(--muted); font-size: 15px; margin-top: 28px; }
-  </style>
 </head>
 <body data-section="project">
   <div class="wrap">
@@ -49,25 +34,20 @@
         <div class="section__head">
           <h2 class="section__title" id="featured-title">Featured</h2>
         </div>
-        <ul class="list">
+        <ol class="log">
           <li>
-            <span class="list__title"><a href="https://alef.getparallex.com">Alef</a></span>
-            <span class="list__meta">alef.getparallex.com</span>
-            <p class="list__desc">
-              <span class="fill">One line: which developer, which city, how many units.</span>
-              Buyers explore the development in 3D, filter units by floor, view and price,
-              and reserve the one they want.
-            </p>
+            <span class="log__date">Parallex</span>
+            <span class="log__kind">site</span>
+            <span class="log__title"><a href="https://alef.getparallex.com">Alef</a>
+              <span class="log__desc">Buyers explore the development in 3D, filter units by floor, view and price, and reserve the one they want.</span></span>
           </li>
           <li>
-            <span class="list__title"><a href="https://citi.getparallex.com">Citi Developers</a></span>
-            <span class="list__meta">citi.getparallex.com</span>
-            <p class="list__desc">
-              <span class="fill">One line: which development, what makes it worth showing.</span>
-              Same platform, a different developer and a different building.
-            </p>
+            <span class="log__date">Parallex</span>
+            <span class="log__kind">site</span>
+            <span class="log__title"><a href="https://citi.getparallex.com">Citi Developers</a>
+              <span class="log__desc">Same platform, a different developer and a different building.</span></span>
           </li>
-        </ul>
+        </ol>
       </section>
 
       <section aria-labelledby="experience-title">
@@ -76,48 +56,53 @@
         </div>
         <ul class="exp">
           <li>
-            <span class="exp__when">2025 &mdash; present</span>
-            <span class="exp__what">Parallex<br>
+            <span class="exp__when">2025 &ndash; now</span>
+            <span class="exp__what">Parallex
               <span class="exp__role">Tech Lead. Engineering for the platform above.</span>
             </span>
           </li>
           <li>
-            <span class="exp__when">2021 &mdash; 2025</span>
-            <span class="exp__what">Freelance web development<br>
+            <span class="exp__when">2021 &ndash; 2025</span>
+            <span class="exp__what">Freelance web development
               <span class="exp__role">Marketing sites and custom code, mostly in Webflow, for clients across Europe.</span>
             </span>
           </li>
         </ul>
       </section>
+
       <section aria-labelledby="teaching-title">
         <div class="section__head">
           <h2 class="section__title" id="teaching-title">Teaching</h2>
         </div>
-        <div class="teach">
-          <p class="teach__when">Nov 2023 &ndash; Jan 2024 &middot; Zenica</p>
-          <h3 class="teach__title">A web development course, taught in person</h3>
-          <p>
-            Twelve classes at the INPUT Youth Center, taking people from no programming
-            at all to building their own pages. It ran on two ideas: that the reason to
-            learn this here is so fewer people feel they have to leave, and that the
-            registration fees were not mine to keep &mdash; they went to Merhamet.
-          </p>
-          <p class="teach__link"><a href="https://github.com/Amer-Alic/Programming-Education-2023">Course materials and student projects &rarr;</a></p>
-        </div>
+        <ul class="exp">
+          <li>
+            <span class="exp__when">2023 &ndash; 2024</span>
+            <span class="exp__what">A web development course in Zenica, taught in person
+              <span class="exp__role">
+                Twelve classes at the INPUT Youth Center, taking people from no programming
+                at all to building their own pages. It ran on two ideas: that the reason to
+                learn this here is so fewer people feel they have to leave, and that the
+                registration fees were not mine to keep &mdash; they went to Merhamet.
+                <a href="https://github.com/Amer-Alic/Programming-Education-2023">Course materials and student projects &rarr;</a>
+              </span>
+            </span>
+          </li>
+        </ul>
       </section>
 
       <section aria-labelledby="writing-title">
         <div class="section__head">
           <h2 class="section__title" id="writing-title">Featured writing</h2>
-          <span class="section__meta"><a href="Blog.html">All posts &rarr;</a></span>
+          <span class="section__meta"><a href="Blog.html">All writing &rarr;</a></span>
         </div>
-        <ul class="list">
+        <ol class="log">
           <li>
-            <span class="list__title"><a href="work-that-matters-in-the-age-of-ai.html">What Makes Work Valuable in the Age of AI?</a></span>
-            <span class="list__meta">Jul 22, 2026</span>
-            <p class="list__desc">As routine work becomes easier to automate, judgment, creativity, responsibility, and visible proof of skill matter more.</p>
+            <span class="log__date">2026-07-22</span>
+            <span class="log__kind">essay</span>
+            <span class="log__title"><a href="work-that-matters-in-the-age-of-ai.html">What Makes Work Valuable in the Age of AI?</a>
+              <span class="log__desc">As routine work becomes easier to automate, judgment, creativity, responsibility, and visible proof of skill matter more.</span></span>
           </li>
-        </ul>
+        </ol>
       </section>
 
       <p class="contact">

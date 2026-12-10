@@ -15,10 +15,14 @@ const SITE = 'https://ameralic.com';
 const AUTHOR = 'Amer Alić';
 const CHECK_ONLY = process.argv.includes('--check');
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-                'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
 const STATIC_PAGES = ['/', 'Blog.html', 'Projects.html'];
+
+// Work and teaching lines that sit in the home page log between the posts.
+const MILESTONES = [
+  { date: '2025', kind: 'work', title: 'Became tech lead at Parallex', href: 'Projects.html#experience-title' },
+  { date: '2023-11', kind: 'teach', title: 'Taught a web development course in Zenica', href: 'Projects.html#teaching-title' },
+  { date: '2021', kind: 'work', title: 'Started freelancing in web development', href: 'Projects.html#experience-title' },
+];
 
 /* ---------- helpers ---------- */
 
@@ -71,6 +75,23 @@ function typographic(src) {
   return restore(out);
 }
 
+// A line `::video youtube:VIDEO_ID "Caption"` becomes a still with a play
+// button that links to YouTube; site.js swaps in the player on click, so the
+// page loads nothing from YouTube until someone asks for the video.
+const VIDEO_LINE = /^::video youtube:([\w-]{11})(?:[ \t]+"([^"\n]*)")?[ \t]*$/gm;
+
+function expandVideos(src) {
+  return src.replace(VIDEO_LINE, (_, id, caption = '') => {
+    const label = caption ? `Play video: ${caption}` : 'Play video';
+    return `<figure class="video">
+<a class="video__play" href="https://www.youtube.com/watch?v=${id}" data-youtube="${id}" style="background-image:url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)" aria-label="${escapeAttr(label)}"></a>
+${caption ? `<figcaption>${escapeAttr(caption)}</figcaption>\n` : ''}</figure>`;
+  });
+}
+
+const kindLabel = (kind) => (kind === 'video' ? '&#9654; video' : kind);
+const kindClass = (kind) => (kind === 'video' ? 'log__kind log__kind--video' : 'log__kind');
+
 function readTimeOf(markdown) {
   const words = markdown
     .replace(/```[\s\S]*?```/g, ' ')
@@ -80,14 +101,6 @@ function readTimeOf(markdown) {
   return Math.max(1, Math.ceil(words / 200));
 }
 
-const longDate = (iso) => {
-  const [y, m, d] = iso.split('-').map(Number);
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
-};
-const shortDate = (iso) => {
-  const [, m, d] = iso.split('-').map(Number);
-  return `${MONTHS[m - 1]} ${d}`;
-};
 const rfc822 = (iso) => {
   const [y, m, d] = iso.split('-').map(Number);
   return new Date(Date.UTC(y, m - 1, d, 9)).toUTCString();
@@ -117,12 +130,14 @@ for (const file of postFiles) {
   const { meta, body } = parseFrontmatter(read(join('posts', file)), file);
   if (String(meta.draft).toLowerCase() === 'true') continue;
   const { body: prose } = splitSocial(body);
+  const withVideos = expandVideos(prose);
   posts.push({
     ...meta,
     file,
     url: `${SITE}/${meta.slug}.html`,
-    readTime: readTimeOf(prose),
-    html: marked.parse(typographic(prose), { mangle: false, headerIds: false }),
+    kind: withVideos === prose ? 'essay' : 'video',
+    readTime: readTimeOf(prose.replace(VIDEO_LINE, '')),
+    html: marked.parse(typographic(withVideos), { mangle: false, headerIds: false }),
   });
 }
 posts.sort((a, b) => b.date.localeCompare(a.date));
@@ -155,48 +170,37 @@ for (const post of posts) {
     .replace(/{{summary}}/g, escapeAttr(post.summary))
     .replace(/{{url}}/g, post.url)
     .replace(/{{date}}/g, post.date)
-    .replace(/{{dateLong}}/g, longDate(post.date))
     .replace(/{{readTime}}/g, String(post.readTime))
-    .replace(/{{tag}}/g, escapeAttr(post.tag))
+    .replace(/{{kindClass}}/g, kindClass(post.kind))
+    .replace(/{{kind}}/g, kindLabel(post.kind))
     .replace(/{{jsonld}}/g, jsonld)
     .replace('{{body}}', indented));
 }
 
-// Writing index, newest first, grouped by year.
-const years = [...new Set(posts.map((p) => p.date.slice(0, 4)))];
-const groups = years.map((year) => {
-  const items = posts.filter((p) => p.date.startsWith(year)).map((p) => `          <li>
-            <span class="list__title"><a href="${p.slug}.html">${escapeAttr(p.title)}</a></span>
-            <span class="list__meta">${shortDate(p.date)} &middot; ${p.readTime} min</span>
-            <p class="list__desc">${escapeAttr(p.summary)}</p>
-          </li>`).join('\n');
-  return `      <section class="year-group">
-        <p class="year-group__label">${year}</p>
-        <ul class="list">
-${items}
-        </ul>
-      </section>`;
-}).join('\n');
+const logRow = ({ date, kind, title, href, desc }) => `        <li>
+          <span class="log__date">${date}</span>
+          <span class="${kindClass(kind)}">${kindLabel(kind)}</span>
+          <span class="log__title"><a href="${href}">${escapeAttr(title)}</a>${desc ? `
+            <span class="log__desc">${escapeAttr(desc)}</span>` : ''}</span>
+        </li>`;
 
-outputs.set('Blog.html', blogTemplate.replace('{{groups}}', groups || '      <p class="list__desc">Nothing published yet.</p>'));
+// Writing index: every post, newest first, with its summary.
+const writingRows = posts.map((p) => logRow({
+  date: p.date, kind: p.kind, title: p.title, href: `${p.slug}.html`, desc: p.summary,
+})).join('\n');
+outputs.set('Blog.html', blogTemplate.replace('{{log}}', writingRows
+  ? `      <ol class="log">\n${writingRows}\n      </ol>`
+  : '      <p>Nothing published yet.</p>'));
 
-// Keep the homepage's Latest card in sync with the newest published post.
-if (posts[0]) {
-  const latest = posts[0];
-  const latestSection = `    <section class="latest" aria-labelledby="latest-title">
-      <p class="latest__label">Latest</p>
-      <h2 class="latest__title" id="latest-title">
-        <a href="${latest.slug}.html">${escapeAttr(latest.title)}</a>
-      </h2>
-      <p class="latest__summary">${escapeAttr(latest.summary)}</p>
-      <p class="latest__meta">${longDate(latest.date)} &middot; ${latest.readTime} min</p>
-      <p class="latest__more"><a href="Blog.html">All posts &rarr;</a></p>
-    </section>`;
-  const homepage = read('index.html');
-  const latestPattern = /    <section class="latest" aria-labelledby="latest-title">[\s\S]*?    <\/section>/;
-  if (!latestPattern.test(homepage)) throw new Error('index.html: Latest section not found');
-  outputs.set('index.html', homepage.replace(latestPattern, latestSection));
-}
+// Home page log: posts and milestones together, newest first.
+const homeRows = [
+  ...posts.map((p) => ({ date: p.date.slice(0, 7), kind: p.kind, title: p.title, href: `${p.slug}.html` })),
+  ...MILESTONES,
+].sort((a, b) => b.date.localeCompare(a.date)).map(logRow).join('\n');
+const homepage = read('index.html');
+const logPattern = /(      <ol class="log"[^>]*>)[\s\S]*?(      <\/ol>)/;
+if (!logPattern.test(homepage)) throw new Error('index.html: log list not found');
+outputs.set('index.html', homepage.replace(logPattern, `$1\n${homeRows}\n$2`));
 
 // Sitemap: static pages plus every post.
 const newest = posts[0]?.date ?? new Date().toISOString().slice(0, 10);
