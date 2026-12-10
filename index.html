@@ -16,125 +16,58 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Amer Alić","alternateName":"Amer Alic","url":"https://ameralic.com/","jobTitle":"Tech Lead","worksFor":{"@type":"Organization","name":"Parallex","url":"https://getparallex.com"},"description":"Tech lead at Parallex, writing about software, craft, work, and the age of AI.","address":{"@type":"PostalAddress","addressLocality":"Zenica","addressCountry":"BA"},"sameAs":["https://github.com/Amer-Alic","https://x.com/AmerAlicTweets"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Titan+One&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="public/site.css">
-  <style>
-    .intro {
-      display: flex;
-      gap: 22px;
-      align-items: flex-start;
-      margin: 52px 0 56px;
-    }
-    .intro__avatar {
-      width: 84px;
-      height: 84px;
-      flex: none;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .intro__body { margin-top: 2px; }
-    .intro__name {
-      font-family: var(--font-title);
-      font-weight: 400;
-      font-size: 22px;
-      letter-spacing: 0.02em;
-      margin: 0 0 2px;
-    }
-    .intro__role {
-      margin: 0 0 12px;
-      font-size: 15px;
-      color: var(--muted);
-    }
-    .intro__lede { margin: 0; font-size: 17px; }
-
-    .latest {
-      border-top: 1px solid var(--line);
-      padding-top: 26px;
-    }
-    .latest__label {
-      margin: 0 0 14px;
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .latest__title {
-      font-family: var(--font-title);
-      font-weight: 400;
-      font-size: clamp(28px, 5.4vw, 40px);
-      line-height: 1.08;
-      letter-spacing: 0.01em;
-      margin: 0 0 14px;
-    }
-    .latest__title a { text-decoration: none; }
-    .latest__title a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-    .latest__summary {
-      margin: 0 0 12px;
-      font-size: 17px;
-      color: var(--muted);
-      max-width: 560px;
-    }
-    .latest__meta {
-      font-size: 13px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .latest__more { margin: 18px 0 0; font-size: 14px; }
-    .latest__more a { color: var(--muted); }
-    .contact { color: var(--muted); font-size: 15px; }
-
-    @media (max-width: 520px) {
-      .intro { gap: 16px; }
-      .intro__avatar { width: 68px; height: 68px; }
-    }
-  </style>
 </head>
 <body data-section="/">
   <div class="wrap">
     <div data-site-nav></div>
 
-    <header class="intro">
-      <img class="intro__avatar" src="public/amer.webp" alt="Amer Alić" width="168" height="168">
-      <div class="intro__body">
-        <h1 class="intro__name">Amer Alić</h1>
-        <p class="intro__role">Tech Lead at Parallex &middot; Zenica, Bosnia and Herzegovina</p>
-        <p class="intro__lede">
-          I write here to think more clearly, and to leave behind the things I only
-          learned by getting them wrong.
-        </p>
+    <header class="page-header">
+      <div class="intro">
+        <img class="intro__avatar" src="public/amer.webp" alt="Amer Alić" width="168" height="168">
+        <div>
+          <h1>Amer Alić</h1>
+          <p>Tech lead at <a href="Projects.html">Parallex</a> &middot; Zenica, Bosnia and Herzegovina</p>
+        </div>
       </div>
+      <p class="lede">
+        I write here to think more clearly, and to leave behind the things I only
+        learned by getting them wrong.
+      </p>
     </header>
 
-    <section class="latest" aria-labelledby="latest-title">
-      <p class="latest__label">Latest</p>
-      <h2 class="latest__title" id="latest-title">
-        <a href="thinking-like-ceo-and-becoming-better-engineer.html">How Thinking Like a CEO Made Me a Better Engineer</a>
-      </h2>
-      <p class="latest__summary">This simple shift in thinking as an Software Developer improved my career by 100x</p>
-      <p class="latest__meta">Aug 6, 2026 &middot; 4 min</p>
-      <p class="latest__more"><a href="Blog.html">All posts &rarr;</a></p>
-    </section>
-    <section class="prose" aria-labelledby="about-title">
-      <div class="section__head">
-        <h2 class="section__title" id="about-title">About</h2>
-      </div>
-      <p>
-        I lead the engineering team at <a href="Projects.html">Parallex</a>, where we
-        are building the next generation of software for real estate &mdash; connecting
-        everyone involved from the moment a building starts going up to the moment the
-        last apartment is sold.
-      </p>
-      <p>
-        Outside of that I am a tech enthusiast. I like learning broadly and exploring
-        ideas about AI, work, life, and whatever else has my attention. The lessons worth
-        keeping end up here.
-      </p>
-      <p class="contact">
-        Reach me at <a href="mailto:amer@getparallex.com">amer@getparallex.com</a>.
-      </p>
-    </section>
+    <main>
+      <ol class="log" aria-label="Writing and work, newest first">
+        <li>
+          <span class="log__date">2026-08</span>
+          <span class="log__kind">essay</span>
+          <span class="log__title"><a href="thinking-like-ceo-and-becoming-better-engineer.html">How Thinking Like a CEO Made Me a Better Engineer</a></span>
+        </li>
+        <li>
+          <span class="log__date">2026-07</span>
+          <span class="log__kind">essay</span>
+          <span class="log__title"><a href="work-that-matters-in-the-age-of-ai.html">What Makes Work Valuable in the Age of AI?</a></span>
+        </li>
+        <li>
+          <span class="log__date">2025</span>
+          <span class="log__kind">work</span>
+          <span class="log__title"><a href="Projects.html#experience-title">Became tech lead at Parallex</a></span>
+        </li>
+        <li>
+          <span class="log__date">2023-11</span>
+          <span class="log__kind">teach</span>
+          <span class="log__title"><a href="Projects.html#teaching-title">Taught a web development course in Zenica</a></span>
+        </li>
+        <li>
+          <span class="log__date">2021</span>
+          <span class="log__kind">work</span>
+          <span class="log__title"><a href="Projects.html#experience-title">Started freelancing in web development</a></span>
+        </li>
+      </ol>
+      <p class="after-log"><a href="Blog.html">All writing &rarr;</a> &middot; <a href="feed.xml">RSS</a> &middot; <a href="mailto:amer@getparallex.com">amer@getparallex.com</a></p>
+    </main>
 
     <div data-site-footer></div>
   </div>

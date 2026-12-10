@@ -54,9 +54,23 @@
     if (el) el.innerHTML = html;
   }
 
+  // Videos load from YouTube only once someone presses play.
+  function playVideo(event) {
+    var link = event.target.closest && event.target.closest('a[data-youtube]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    var frame = document.createElement('iframe');
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + link.getAttribute('data-youtube') + '?autoplay=1&rel=0';
+    frame.title = link.getAttribute('aria-label') || 'Video';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    link.replaceWith(frame);
+  }
+
   function init() {
     mount('[data-site-nav]', navHTML());
     mount('[data-site-footer]', footerHTML());
+    document.addEventListener('click', playVideo);
   }
 
   if (document.readyState === 'loading') {
