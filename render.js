@@ -19,7 +19,7 @@ const STATIC_PAGES = ['/', 'Blog', 'Projects'];
 
 // Work and teaching lines that sit in the home page log between the posts.
 const MILESTONES = [
-  { date: '2025', kind: 'work', title: 'Became tech lead at Parallex', href: 'Projects#experience-title' },
+  { date: '2025', kind: 'work', title: 'Became Head of Tech at Parallex', href: 'Projects#experience-title' },
   { date: '2023-11', kind: 'teach', title: 'Taught a web development course in Zenica', href: 'Projects#teaching-title' },
   { date: '2021', kind: 'work', title: 'Started freelancing in web development', href: 'Projects#experience-title' },
 ];
