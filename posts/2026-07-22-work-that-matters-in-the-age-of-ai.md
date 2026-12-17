@@ -102,7 +102,7 @@ AI doesn't have to replace you to change your career. It only has to absorb the 
 
 The question isn't "will AI take my job." It's which parts of my work get MORE valuable when execution gets cheap.
 
-https://ameralic.com/work-that-matters-in-the-age-of-ai.html
+https://ameralic.com/work-that-matters-in-the-age-of-ai
 
 ---
 linkedin:
@@ -126,5 +126,5 @@ So the useful question isn't "will AI take my job?"
 
 It's "which parts of my work become more valuable when routine execution becomes cheap?"
 
-I wrote the long version: https://ameralic.com/work-that-matters-in-the-age-of-ai.html
+I wrote the long version: https://ameralic.com/work-that-matters-in-the-age-of-ai
 -->

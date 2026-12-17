@@ -77,7 +77,7 @@ if (source.kind === 'essay') {
 
 const slug = (raw.match(/^slug:\s*(.+)$/m) || [])[1]?.trim() ?? name;
 const title = (raw.match(/^title:\s*(.+)$/m) || [])[1]?.trim() ?? slug;
-const liveUrl = `${SITE}/${slug}.html`;
+const liveUrl = `${SITE}/${slug}`;
 
 if (source.kind === 'essay' && !DRY) {
   const files = [source.path, 'index.html', 'Blog.html', 'sitemap.xml', 'feed.xml', `${slug}.html`]

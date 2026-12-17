@@ -15,8 +15,8 @@
 
   function navHTML() {
     var links = [
-      { href: 'Blog.html', label: 'Writing', match: 'writing' },
-      { href: 'Projects.html', label: 'Work', match: 'project' }
+      { href: 'Blog', label: 'Writing', match: 'writing' },
+      { href: 'Projects', label: 'Work', match: 'project' }
     ];
     var items = links.map(function (l) {
       var current = isCurrent(l.match) ? ' aria-current="page"' : '';
@@ -25,7 +25,7 @@
     return (
       '<nav class="nav" aria-label="Primary">' +
         '<div class="nav__inner">' +
-          '<a href="index.html" class="nav__brand" aria-label="Home">AA</a>' +
+          '<a href="/" class="nav__brand" aria-label="Home">AA</a>' +
           '<ul class="nav__links">' + items + '</ul>' +
         '</div>' +
       '</nav>'

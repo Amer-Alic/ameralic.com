@@ -15,13 +15,13 @@ const SITE = 'https://ameralic.com';
 const AUTHOR = 'Amer Alić';
 const CHECK_ONLY = process.argv.includes('--check');
 
-const STATIC_PAGES = ['/', 'Blog.html', 'Projects.html'];
+const STATIC_PAGES = ['/', 'Blog', 'Projects'];
 
 // Work and teaching lines that sit in the home page log between the posts.
 const MILESTONES = [
-  { date: '2025', kind: 'work', title: 'Became tech lead at Parallex', href: 'Projects.html#experience-title' },
-  { date: '2023-11', kind: 'teach', title: 'Taught a web development course in Zenica', href: 'Projects.html#teaching-title' },
-  { date: '2021', kind: 'work', title: 'Started freelancing in web development', href: 'Projects.html#experience-title' },
+  { date: '2025', kind: 'work', title: 'Became tech lead at Parallex', href: 'Projects#experience-title' },
+  { date: '2023-11', kind: 'teach', title: 'Taught a web development course in Zenica', href: 'Projects#teaching-title' },
+  { date: '2021', kind: 'work', title: 'Started freelancing in web development', href: 'Projects#experience-title' },
 ];
 
 /* ---------- helpers ---------- */
@@ -134,7 +134,7 @@ for (const file of postFiles) {
   posts.push({
     ...meta,
     file,
-    url: `${SITE}/${meta.slug}.html`,
+    url: `${SITE}/${meta.slug}`,
     kind: withVideos === prose ? 'essay' : 'video',
     readTime: readTimeOf(prose.replace(VIDEO_LINE, '')),
     html: marked.parse(typographic(withVideos), { mangle: false, headerIds: false }),
@@ -186,7 +186,7 @@ const logRow = ({ date, kind, title, href, desc }) => `        <li>
 
 // Writing index: every post, newest first, with its summary.
 const writingRows = posts.map((p) => logRow({
-  date: p.date, kind: p.kind, title: p.title, href: `${p.slug}.html`, desc: p.summary,
+  date: p.date, kind: p.kind, title: p.title, href: p.slug, desc: p.summary,
 })).join('\n');
 outputs.set('Blog.html', blogTemplate.replace('{{log}}', writingRows
   ? `      <ol class="log">\n${writingRows}\n      </ol>`
@@ -194,7 +194,7 @@ outputs.set('Blog.html', blogTemplate.replace('{{log}}', writingRows
 
 // Home page log: posts and milestones together, newest first.
 const homeRows = [
-  ...posts.map((p) => ({ date: p.date.slice(0, 7), kind: p.kind, title: p.title, href: `${p.slug}.html` })),
+  ...posts.map((p) => ({ date: p.date.slice(0, 7), kind: p.kind, title: p.title, href: p.slug })),
   ...MILESTONES,
 ].sort((a, b) => b.date.localeCompare(a.date)).map(logRow).join('\n');
 const homepage = read('index.html');
@@ -217,7 +217,8 @@ ${urls.map((u) => `  <url>
 </urlset>
 `);
 
-// RSS, so people can subscribe without a platform in the middle.
+// RSS, so people can subscribe without a platform in the middle. The guid keeps
+// the .html address: changing it would show old posts as new in feed readers.
 outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -229,7 +230,7 @@ outputs.set('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${posts.map((p) => `    <item>
       <title>${escapeAttr(p.title)}</title>
       <link>${p.url}</link>
-      <guid isPermaLink="true">${p.url}</guid>
+      <guid isPermaLink="true">${p.url}.html</guid>
       <pubDate>${rfc822(p.date)}</pubDate>
       <description>${escapeAttr(p.summary)}</description>
     </item>`).join('\n')}

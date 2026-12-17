@@ -37,7 +37,7 @@ if (existsSync(path)) {
 
 // A short post never gets a page on the site, so there is nothing to link to.
 // Only essays carry the URL.
-const link = short ? '' : `\nhttps://ameralic.com/${slug}.html\n`;
+const link = short ? '' : `\nhttps://ameralic.com/${slug}\n`;
 
 const social = `<!--social
 x:
